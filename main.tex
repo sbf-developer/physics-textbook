@@ -1,0 +1,948 @@
+\documentclass[11pt,oneside]{book}
+
+% PHYSICS FROM FIRST PRINCIPLES
+% A compact, rigorous, source-backed undergraduate textbook.
+\usepackage[a4paper,margin=29mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs,longtable,tabularx,array,multirow}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{makeidx}
+
+\definecolor{ink}{HTML}{172033}
+\definecolor{blue}{HTML}{145A86}
+\definecolor{lightblue}{HTML}{EEF5F9}
+\definecolor{rulegray}{HTML}{B8C4CC}
+\definecolor{codegray}{HTML}{F5F7F8}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,hypertexnames=false,pdftitle={Physics from First Principles},pdfauthor={Scott Brodie Forsyth}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist{itemsep=2pt,topsep=3pt}
+\setcounter{secnumdepth}{2}
+\setcounter{tocdepth}{1}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{blue}{PHYSICS}}
+\fancyhead[R]{}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0pt}
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\color{ink}}
+  {\filleft\large\textcolor{blue}{\chaptertitlename\ \thechapter}}
+  {8pt}{\Huge}
+  [\vspace{6pt}\titlerule]
+\titleformat{\section}{\Large\bfseries\color{blue}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{ink}}{\thesubsection}{0.6em}{}
+
+\newcommand{\vect}[1]{\boldsymbol{#1}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\pd}{\partial}
+\newcommand{\unit}[1]{\,\mathrm{#1}}
+\newcommand{\E}{\mathrm{e}}
+\newcommand{\I}{\mathrm{i}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\order}[1]{\mathcal{O}\!\left(#1\right)}
+\newcommand{\keyword}[1]{\textbf{\textcolor{blue}{#1}}}
+
+\newenvironment{keyidea}[1]
+{\begin{quote}\small\textbf{\textcolor{blue}{#1}}\par\smallskip\ignorespaces}
+{\end{quote}}
+\newenvironment{caution}[1]
+{\begin{quote}\textbf{\textcolor{blue}{#1}}\par\smallskip\ignorespaces}
+{\end{quote}}
+\newenvironment{worked}[1]
+{\begin{quote}\textbf{Worked example: #1}\par\smallskip\ignorespaces}
+{\end{quote}}
+\newcommand{\exerciseheading}[1]{\subsection*{Exercise #1}}
+
+\lstset{
+  language=Python,
+  basicstyle=\small\ttfamily,
+  backgroundcolor=\color{codegray},
+  frame=single,
+  rulecolor=\color{rulegray},
+  columns=fullflexible,
+  showstringspaces=false,
+  breaklines=true,
+  keywordstyle=\color{blue}\bfseries,
+  commentstyle=\color{gray},
+  stringstyle=\color{teal}
+}
+
+\makeindex
+
+\begin{document}
+
+\begin{titlepage}
+\thispagestyle{empty}
+\vspace*{22mm}
+\begin{flushleft}
+{\color{blue}\Large PHYSICS}\par
+\vspace{13mm}
+{\color{ink}\fontsize{34}{39}\selectfont\bfseries PHYSICS FROM FIRST PRINCIPLES\par}
+\vspace{8mm}
+{\color{blue}\Large Matter, Motion, Fields, and the Structure of Reality\par}
+\vspace{16mm}
+\color{rulegray}\rule{\textwidth}{1.2pt}\par
+\vspace{18mm}
+{\color{ink}\Large Scott Brodie Forsyth\par}
+\vfill
+{\color{ink}\small A rigorous introduction from measurement to quantum fields,\par}
+{\color{ink}\small with computation, experiments, and explicit limits of validity.\par}
+\vspace{9mm}
+{\color{blue}\small First edition \quad | \quad 2026\par}
+\end{flushleft}
+\end{titlepage}
+
+\frontmatter
+\chapter*{Preface}
+\addcontentsline{toc}{chapter}{Preface}
+
+Physics is a disciplined way of asking what changes, what remains invariant, and how observations constrain explanations. Its equations are not decorations placed on top of intuition: they are compressed statements about patterns in measurements. This book therefore begins with operational questions---what was measured, with which instrument, and with what uncertainty---before treating a model as knowledge.
+
+The route is deliberately wide. Classical mechanics, thermodynamics, electromagnetism, relativity, quantum theory, and the physics of matter are not isolated subjects; they are overlapping descriptions that become useful in different domains. A good physical theory states its variables, assumptions, approximations, and failure modes. The text repeatedly separates an established predictive framework from a philosophical interpretation or an open research question.
+
+The mathematics is introduced in place. A reader may begin with algebra and trigonometry, work through the early chapters, and return to the mathematical appendices as needed. More advanced readers can use the derivations, dimensional checks, and computational exercises as a compact reference.
+
+Numerical constants follow the SI and the 2022 CODATA adjustment available at the time of writing \cite{BIPM2026,CODATA2025}. The source code contains independent checks for the numerical examples and small simulations. Historical claims are stated conservatively and referenced to primary papers or authoritative institutional sources. No result should be accepted merely because it appears in a textbook: reproduce it, measure it, or identify the assumptions that make it follow.
+
+\chapter*{How to use this book}
+\addcontentsline{toc}{chapter}{How to use this book}
+
+Each substantial topic follows the same rhythm:
+\begin{enumerate}
+\item physical intuition and an observation;
+\item definitions and mathematical structure;
+\item a derivation with stated assumptions;
+\item a worked example and a limitation;
+\item exercises, including at least one computational or experimental prompt.
+\end{enumerate}
+The exercises are graded as \emph{foundation}, \emph{core}, and \emph{extension}. Solutions are collected in Appendix E so that a reader can attempt the problems first.
+
+\tableofcontents
+
+\mainmatter
+
+\chapter{Measurement, models, and scientific reasoning}
+\index{measurement}
+\index{uncertainty}
+
+\section{Physics begins with quantities}
+
+A measurement is not a number floating free of context. It is a comparison between a quantity and a unit, produced by an instrument and a procedure. Writing \(L=1.42\unit{m}\) says that a length was estimated as 1.42 times the SI metre; it does not say how the endpoints were defined, how the instrument was calibrated, or how stable the result is.
+
+The SI has seven base units: second (s), metre (m), kilogram (kg), ampere (A), kelvin (K), mole (mol), and candela (cd). Since 20 May 2019 their definitions are expressed through fixed numerical values of constants of nature. For mechanics, the most important are the exact speed of light \(c=299\,792\,458\unit{m/s}\), the exact Planck constant \(h=6.62607015\times10^{-34}\unit{J\,s}\), the exact elementary charge \(e=1.602176634\times10^{-19}\unit{C}\), the exact Boltzmann constant \(k_{\mathrm B}=1.380649\times10^{-23}\unit{J/K}\), and the exact Avogadro constant \(N_{\mathrm A}=6.02214076\times10^{23}\unit{mol^{-1}}\). \(G\), the Newtonian gravitational constant, is measured rather than fixed; the 2022 CODATA recommendation is \(G=6.67430(15)\times10^{-11}\unit{m^3 kg^{-1}s^{-2}}\), where parentheses give the standard uncertainty in the final digits \cite{BIPM2026,NISTConstants}.
+
+\begin{keyidea}{A number is meaningful only with a quantity, unit, method, and uncertainty.}
+For example, \(2.0\unit{s}\) and \(2.00\unit{s}\) are not the same claim. The first commonly communicates a resolution of roughly \(0.1\unit{s}\); the second communicates a finer stated resolution. Significant figures are not a substitute for a statistical uncertainty, but they prevent false precision.
+\end{keyidea}
+
+\section{Dimensions and scaling}
+
+Dimensions describe how a quantity is built from primitive dimensions. Let \([L]\), \([T]\), and \([M]\) denote length, time, and mass. Velocity has dimension \([L][T]^{-1}\), acceleration has \([L][T]^{-2}\), and force has \([M][L][T]^{-2}\). A physically valid equation must have equal dimensions on both sides. This is necessary, not sufficient: \(x=vt\) and \(x=2vt\) have the same dimensions, but only one may fit an experiment.
+
+Suppose a quantity \(Q\) depends on variables \(x_1,\ldots,x_n\). If the dependence is smooth and the uncertainties are small, first-order propagation gives
+\begin{equation}
+\sigma_Q^2\simeq\sum_i\left(\frac{\pd Q}{\pd x_i}\right)^2\sigma_i^2
+ +2\sum_{i<j}\frac{\pd Q}{\pd x_i}\frac{\pd Q}{\pd x_j}\,\mathrm{Cov}(x_i,x_j).
+\label{eq:uncertainty-propagation}
+\end{equation}
+Here \(\sigma_i\) is a standard uncertainty and \(\mathrm{Cov}\) records correlations. If measurements are independent, the covariance terms vanish.
+
+\begin{worked}{area from a measured radius}
+For \(A=\pi r^2\), \(\pd A/\pd r=2\pi r\), so \(\sigma_A\simeq 2\pi r\sigma_r\), or \(\sigma_A/A\simeq 2\sigma_r/r\). If \(r=(0.500\pm0.002)\unit{m}\), then \(A=0.7854\unit{m^2}\) and \(\sigma_A\simeq0.0063\unit{m^2}\). The result should be reported as \(A=(0.785\pm0.006)\unit{m^2}\), not as a string of unsupported digits.
+\end{worked}
+
+\section{Vectors, coordinates, and transformations}
+
+A scalar has magnitude only. A vector has magnitude and direction. In Cartesian coordinates, \(\vect r=x\hat{\vect i}+y\hat{\vect j}+z\hat{\vect k}\), where the unit vectors are mutually perpendicular and have unit length. The dot product is
+\begin{equation}
+\vect a\cdot\vect b=a_xb_x+a_yb_y+a_zb_z=|\vect a||\vect b|\cos\theta,
+\end{equation}
+and measures the component of one vector along another. The cross product \(\vect a\times\vect b\) is perpendicular to both, has magnitude \(|\vect a||\vect b|\sin\theta\), and follows the right-hand rule.
+
+Coordinates are descriptions, not objects. A rotation changes components while leaving the geometric vector unchanged. In polar coordinates, \(x=r\cos\phi\), \(y=r\sin\phi\); the unit vectors themselves vary with \(\phi\), which is why differentiating in curvilinear coordinates requires care.
+
+\section{Models, laws, and domains}
+
+A model selects variables and relationships while ignoring detail. The ideal pendulum neglects air drag, finite string mass, and the size of the bob. It is valuable when the neglected effects are small for the question at hand. A law such as Newton's second law is not a universal sentence detached from conditions: it is a compact relation between force and acceleration in an inertial frame, and its classical use fails when quantum or relativistic effects dominate.
+
+The disciplined workflow is: define the system; choose a frame and coordinates; list assumptions; write conservation laws or dynamical equations; solve or simulate; compare with data; examine residuals; vary assumptions; and report uncertainty. This is scientific inference rather than equation hunting.
+
+\section{Experiments and reproducibility}
+
+A fair test varies a controlled input, measures a defined output, and preserves enough information for another person to repeat the procedure. Calibration, zero offsets, drift, environmental conditions, randomization, blinding where applicable, and preregistered analysis can all matter. A graph with a fitted line is not automatically evidence for the line's mechanism: residual structure, alternative models, and measurement selection must be examined.
+
+\section{Exercises}
+\exerciseheading{1.1 Foundation} A stopwatch gives five periods in \(12.40\pm0.05\unit{s}\). Estimate the period and its standard uncertainty assuming the timing uncertainty is independent and the five cycles share the same start and stop operation.
+
+\exerciseheading{1.2 Core} Check the dimensions of \(E=\tfrac12mv^2\) and \(p=mv\). Explain why dimensional consistency cannot determine the numerical factor \(1/2\).
+
+\exerciseheading{1.3 Extension} Design a measurement of local gravitational acceleration using a pendulum. State at least four assumptions and one method for estimating uncertainty.
+
+\chapter{Mathematical language for physics}
+\index{calculus}
+\index{differential equation}
+\index{linear algebra}
+
+\section{Functions, limits, and derivatives}
+
+A function maps an input to an output. The average rate of change of \(f(x)\) between \(x\) and \(x+\Delta x\) is \([f(x+\Delta x)-f(x)]/\Delta x\). The derivative is the limiting rate
+\begin{equation}
+\frac{\dd f}{\dd x}=\lim_{\Delta x\to0}\frac{f(x+\Delta x)-f(x)}{\Delta x}.
+\end{equation}
+It is the slope of the tangent and the local linear approximation \(f(x+\Delta x)\simeq f(x)+f'(x)\Delta x\). The chain rule, \(\dd f(g(x))/\dd x=f'(g(x))g'(x)\), is the mathematical form of nested dependence.
+
+The integral adds infinitesimal contributions. If \(v(t)\) is velocity, then displacement is \(x(t_2)-x(t_1)=\int_{t_1}^{t_2}v(t)\dd t\). The fundamental theorem of calculus connects the two operations.
+
+\section{Differential equations}
+
+An ordinary differential equation relates an unknown function to its derivatives. The equation \(\dd x/\dd t=v\) defines velocity; \(m\ddot x=F(x,t)\) defines a dynamical problem. An initial condition, such as \(x(0)=x_0\) and \(v(0)=v_0\), selects one trajectory from a family of solutions.
+
+For constant acceleration \(a\), integrate \(\ddot x=a\):
+\begin{align}
+v(t)&=v_0+at,\\
+x(t)&=x_0+v_0t+\frac12at^2,\\
+v^2&=v_0^2+2a(x-x_0).
+\end{align}
+The last form follows by using \(a=\dd v/\dd t=(\dd v/\dd x)(\dd x/\dd t)=v\dd v/\dd x\) and integrating.
+
+\section{Complex numbers and Fourier ideas}
+
+The imaginary unit satisfies \(\I^2=-1\). Euler's identity \(\E^{\I\theta}=\cos\theta+\I\sin\theta\) makes sinusoidal motion compact: \(x(t)=\operatorname{Re}(A\E^{\I\omega t})\). Complex numbers are calculation tools; a measured displacement remains real.
+
+Any sufficiently well-behaved periodic function can be represented by harmonics. A Fourier series is \(f(t)=a_0+\sum_{n=1}^{\infty}[a_n\cos(n\omega t)+b_n\sin(n\omega t)]\). This is why a complicated waveform can be analysed as a collection of frequencies, and why apertures produce diffraction patterns related to Fourier transforms.
+
+\section{Probability and linear algebra}
+
+A probability distribution assigns nonnegative weights that sum or integrate to one. The expectation of a discrete variable is \(\langle X\rangle=\sum_xxp(x)\), and variance is \(\sigma_X^2=\langle(X-\langle X\rangle)^2\rangle\). Independence means \(p(x,y)=p(x)p(y)\), not merely that two plots look unrelated.
+
+Vectors can also be abstract lists of components. A matrix is a linear map; eigenvectors satisfy \(A\vect v=\lambda\vect v\). In quantum mechanics, states are vectors in a complex inner-product space and observables are operators; the same algebra will reappear with a different physical interpretation.
+
+\section{Exercises}
+\exerciseheading{2.1 Foundation} Differentiate \(x(t)=3t^2-4t+1\) and integrate \(a(t)=6t-4\) with \(v(0)=2\).
+
+\exerciseheading{2.2 Core} Solve \(\dot x=-kx\) with \(x(0)=x_0\), where \(k>0\), and identify the characteristic time.
+
+\exerciseheading{2.3 Extension} Show that the eigenvalues of \(\begin{pmatrix}0&1\\1&0\end{pmatrix}\) are \(\pm1\), and interpret the corresponding eigenvectors as symmetric and antisymmetric combinations.
+
+\chapter{Kinematics and Newtonian mechanics}
+\index{Newtonian mechanics}
+\index{force}
+
+\section{Motion as a relation between events}
+
+Choose an inertial frame, an origin, and a clock. The position \(\vect r(t)\) tells where an object is relative to that frame. Velocity is \(\vect v=\dd\vect r/\dd t\), and acceleration is \(\vect a=\dd\vect v/\dd t\). Motion is not an intrinsic picture without a frame: two observers can assign different velocities while agreeing on the event sequence.
+
+\section{Newton's laws}
+
+Newton's first law defines inertial motion: without a net external force, a body remains at rest or moves with constant velocity. The second law is \cite{Newton1687}
+\begin{equation}
+\vect F_{\mathrm{net}}=\frac{\dd\vect p}{\dd t},\qquad \vect p=m\vect v
+\end{equation}
+for a particle of constant mass, giving \(\vect F_{\mathrm{net}}=m\vect a\). The momentum form is safer for variable-mass systems. The third law says that in an interaction the forces on the two bodies are equal in magnitude and opposite in direction; they act on different bodies and therefore do not cancel within one free-body diagram.
+
+Weight near Earth's surface is a gravitational force approximately \(m\vect g\). Normal forces and tension are interaction forces, not automatic opposites of weight. A free-body diagram shows only forces acting on the selected system.
+
+\begin{worked}{a projectile without air resistance}
+An object is launched at speed \(v_0\) and angle \(\theta\) from height \(y_0\). With \(x_0=0\) and upward \(y\), the acceleration is \((0,-g)\). Thus
+\begin{equation}
+x=v_0\cos\theta\,t,\qquad y=y_0+v_0\sin\theta\,t-\frac12gt^2.
+\end{equation}
+For \(y_0=0\), the nonzero landing time is \(t=2v_0\sin\theta/g\), and the range is \(R=v_0^2\sin(2\theta)/g\). The maximum range at fixed speed occurs at \(\theta=45^\circ\) only in this idealized flat-Earth, no-drag case.
+\end{worked}
+
+\section{Friction and constraints}
+
+Static friction adjusts up to a limiting value \(f_s\leq\mu_sN\), while kinetic friction is often modelled as \(f_k=\mu_kN\). These are empirical approximations that can fail for lubrication, adhesion, speed dependence, or deformable surfaces. A constraint force enforces geometry: a string tension can change direction of velocity without doing work if it remains perpendicular to the motion.
+
+\section{Non-inertial frames}
+
+An accelerating frame introduces fictitious forces. In a frame rotating with angular velocity \(\vect\Omega\), a mass may experience Coriolis force \(-2m\vect\Omega\times\vect v'\), centrifugal force \(-m\vect\Omega\times(\vect\Omega\times\vect r)\), and an Euler force when \(\vect\Omega\) changes. These are not new interactions; they arise from the chosen coordinates.
+
+\section{Exercises}
+\exerciseheading{3.1 Foundation} A cyclist changes velocity from \(4\unit{m/s}\) east to \(4\unit{m/s}\) north in \(2\unit{s}\). Find the average acceleration vector.
+
+\exerciseheading{3.2 Core} A \(2.0\unit{kg}\) block on a frictionless table is pulled by \(6.0\unit{N}\). Find its acceleration and its speed after \(3.0\unit{s}\) from rest.
+
+\exerciseheading{3.3 Extension} Add a linear drag force \(-b\vect v\) to vertical falling. Derive the terminal speed and discuss the time scale \(m/b\).
+
+\chapter{Energy, momentum, rotation, and gravitation}
+\index{energy}
+\index{momentum}
+\index{angular momentum}
+\index{gravitation}
+
+\section{Work and energy}
+
+Work transfers energy through a force acting along a displacement:
+\begin{equation}
+W=\int_{\mathcal C}\vect F\cdot\dd\vect r.
+\end{equation}
+Using \(\vect F=m\dd\vect v/\dd t\) and \(\dd\vect r=\vect v\dd t\),
+\begin{equation}
+W_{\mathrm{net}}=\int m\vect v\cdot\dd\vect v=\frac12mv_f^2-\frac12mv_i^2=\Delta K.
+\end{equation}
+The kinetic energy is \(K=\tfrac12mv^2\). A conservative force has path-independent work and can be written \(\vect F=-\nabla U\), where \(U\) is potential energy. Then \(E=K+U\) is conserved when no nonconservative external work or heat transfer changes the system.
+
+Near Earth, \(U=mgh\). For two point masses, \(U=-GMm/r\) when the zero is chosen at infinite separation. The negative sign expresses that a bound orbit has less energy than two separated masses.
+
+\section{Momentum and collisions}
+
+For a closed system, internal forces cancel in the total momentum balance, so \(\vect P=\sum_i\vect p_i\) is constant. An impulse \(\vect J=\int\vect F\dd t\) changes momentum. In an elastic collision both momentum and kinetic energy are conserved; in an inelastic collision kinetic energy becomes internal energy, while total energy remains conserved.
+
+The centre of mass is \(\vect R=(1/M)\sum_i m_i\vect r_i\). It moves as if all external force acts on the total mass: \(M\ddot{\vect R}=\vect F_{\mathrm{ext}}\). This separates translation from internal motion.
+
+\section{Rotation}
+
+Angular position \(\theta\) is measured in radians, an angle defined as arc length divided by radius. Angular velocity is \(\omega=\dd\theta/\dd t\), and tangential speed is \(v=r\omega\). Torque is \(\vect\tau=\vect r\times\vect F\); rotational dynamics gives \(\vect\tau_{\mathrm{net}}=\dd\vect L/\dd t\). For a rigid body about a fixed axis, \(L=I\omega\), where \(I=\int r_\perp^2\dd m\). Rotational kinetic energy is \(K_{\mathrm{rot}}=\tfrac12I\omega^2\).
+
+Conservation of angular momentum follows from zero external torque. A spinning skater reduces \(I\) by drawing in their arms and therefore increases \(\omega\), neglecting external torque.
+
+\section{Gravitation and orbits}
+
+Newton's law is \(F=GMm/r^2\) along the line between masses. A circular orbit of radius \(r\) satisfies \(mv^2/r=GMm/r^2\), hence
+\begin{equation}
+v=\sqrt{\frac{GM}{r}},\qquad T=2\pi\sqrt{\frac{r^3}{GM}}.
+\end{equation}
+Elliptic orbits follow from the inverse-square law; Kepler's empirical laws arise as consequences of the Newtonian model. The model fails for strong fields, relativistic speeds, or when mass distribution and perturbations cannot be ignored.
+
+\section{Exercises}
+\exerciseheading{4.1 Foundation} A \(0.20\unit{kg}\) ball is raised \(3.0\unit{m}\). Find the change in gravitational potential energy using \(g=9.81\unit{m/s^2}\).
+
+\exerciseheading{4.2 Core} Derive the escape speed \(v_{\mathrm{esc}}=\sqrt{2GM/R}\) by setting the total energy at infinity to zero.
+
+\exerciseheading{4.3 Extension} A uniform disk and a ring have the same mass and radius. Compare their moments of inertia and predict which reaches the bottom first on a frictionless rolling ramp. State the no-slip condition.
+
+\chapter{Oscillations, waves, fluids, and continuum mechanics}
+\index{oscillation}
+\index{wave}
+\index{fluid mechanics}
+
+\section{The harmonic oscillator}
+
+The simplest stable equilibrium has a restoring force proportional to displacement: \(F=-kx\). Newton's law is \(m\ddot x+kx=0\). Let \(\omega_0^2=k/m\); the solution is
+\begin{equation}
+x(t)=A\cos(\omega_0t+\phi),\qquad \omega_0=\sqrt{k/m}.
+\end{equation}
+The amplitude \(A\) and phase \(\phi\) are set by initial conditions. The energy \(E=\tfrac12m\dot x^2+\tfrac12kx^2\) is constant. Damping adds \(b\dot x\), and driving adds a force; resonance occurs when the drive frequency approaches the natural frequency, with finite amplitude controlled by damping.
+
+\section{Waves}
+
+A wave is a pattern that carries energy and information; the medium's material points need not travel with the pattern. A one-dimensional wave equation is
+\begin{equation}
+\frac{\pd^2y}{\pd t^2}=v^2\frac{\pd^2y}{\pd x^2}.
+\end{equation}
+For \(y=A\cos(kx-\omega t)\), the wave speed is \(v=\omega/k=f\lambda\), where \(f\) is frequency and \(\lambda\) is wavelength. Superposition follows from linearity: overlapping waves add amplitudes. Boundaries create standing waves with nodes and antinodes.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.84\textwidth]{figures/projectile_oscillator.pdf}
+\caption{A projectile trajectory and the displacement of a harmonic oscillator, generated by the accompanying Python code. The plots are model outputs, not measurements.}
+\label{fig:projectile-oscillator}
+\end{figure}
+
+\section{Fluids as continua}
+
+A continuum model treats matter as fields such as density \(\rho(\vect r,t)\), velocity \(\vect u(\vect r,t)\), and pressure \(p(\vect r,t)\). Conservation of mass gives
+\begin{equation}
+\frac{\pd\rho}{\pd t}+\nabla\cdot(\rho\vect u)=0.
+\end{equation}
+For incompressible flow, \(\nabla\cdot\vect u=0\). Along a streamline for steady, inviscid, incompressible flow, Bernoulli's relation is
+\begin{equation}
+p+\frac12\rho u^2+\rho gz=\text{constant}.
+\end{equation}
+It follows from mechanical energy conservation and fails when viscosity, turbulence, pumps, shocks, or unsteady effects make the neglected terms important.
+
+The Navier--Stokes equation for a Newtonian fluid is
+\begin{equation}
+\rho\left(\frac{\pd\vect u}{\pd t}+\vect u\cdot\nabla\vect u\right)=-\nabla p+\mu\nabla^2\vect u+\vect f,
+\end{equation}
+where \(\mu\) is dynamic viscosity and \(\vect f\) is body force density. The nonlinear advection term is central to turbulence, whose full mathematical regularity in three dimensions remains an open problem.
+
+\section{Exercises}
+\exerciseheading{5.1 Foundation} A spring with \(k=80\unit{N/m}\) carries \(m=0.50\unit{kg}\). Find \(\omega_0\) and the period.
+
+\exerciseheading{5.2 Core} Show by substitution that \(y=A\cos(kx-\omega t)\) solves the wave equation if \(\omega^2=v^2k^2\).
+
+\exerciseheading{5.3 Extension} Use continuity to explain why an incompressible fluid speeds up in a narrower pipe. Identify what is held fixed and when the conclusion fails.
+
+\chapter{Thermodynamics}
+\index{thermodynamics}
+\index{entropy}
+
+\section{Macroscopic state variables}
+
+Thermodynamics describes bulk systems using variables such as pressure \(p\), volume \(V\), temperature \(T\), internal energy \(U\), and entropy \(S\). A state function depends only on the state, not the path; heat \(Q\) and work \(W\) are path-dependent transfers. The distinction prevents a common error: a body does not contain "heat" as a state variable; it contains internal energy.
+
+The zeroth law makes temperature a transitive equilibrium property. The first law is energy accounting:
+\begin{equation}
+\dd U=\delta Q-\delta W,
+\end{equation}
+where \(\delta W\) is work done by the system. For quasistatic expansion work, \(\delta W=p\dd V\), so \(\dd U=\delta Q-p\dd V\). For an ideal gas, \(U\) depends only on \(T\), and \(pV=nRT\), where \(n\) is amount of substance and \(R=N_{\mathrm A}k_{\mathrm B}\).
+
+\section{The second law and entropy}
+
+The second law can be stated as: no cyclic device can convert heat from a single reservoir entirely into work. For a reversible path, define entropy by \(\dd S=\delta Q_{\mathrm{rev}}/T\). For an isolated system, \(\Delta S\geq0\). Reversibility is an ideal limiting process; ordinary friction and finite temperature gradients generate entropy.
+
+A reversible heat engine between \(T_h\) and \(T_c\) has maximum efficiency
+\begin{equation}
+\eta_{\mathrm C}=1-\frac{T_c}{T_h}.
+\end{equation}
+The formula is not a design guarantee: real engines also lose energy to friction, finite-rate heat transfer, leakage, and imperfect components.
+
+\section{Heat transfer and phase change}
+
+Conduction transports energy through microscopic interactions, convection transports it with bulk fluid motion, and radiation transports it through electromagnetic fields. A phase transition can absorb latent heat with little temperature change. Equilibrium phase diagrams encode which phase minimizes the appropriate thermodynamic potential under specified constraints.
+
+\section{Exercises}
+\exerciseheading{6.1 Foundation} A \(2.0\unit{kg}\) aluminium object with specific heat \(900\unit{J/(kg\,K)}\) warms by \(15\unit{K}\). Estimate the energy increase.
+
+\exerciseheading{6.2 Core} For one mole of a monatomic ideal gas, use the first law to derive \(C_V=3R/2\) from the equipartition result stated in Chapter 7, then obtain \(C_P=C_V+R\).
+
+\exerciseheading{6.3 Extension} Explain why a refrigerator can move heat from a colder compartment to a warmer room without violating the second law.
+
+\chapter{Statistical mechanics}
+\index{statistical mechanics}
+\index{partition function}
+
+\section{Microstates and macrostates}
+
+Thermodynamics compresses enormous microscopic detail into a few variables. Statistical mechanics explains that compression. A microstate is a detailed specification compatible with a macrostate; a macrostate is a coarse description such as \(T,p,V\). If \(\Omega\) microstates are compatible with a macrostate, Boltzmann's entropy is
+\begin{equation}
+S=k_{\mathrm B}\ln\Omega.
+\end{equation}
+The logarithm makes independent systems additive: \(\Omega_{AB}=\Omega_A\Omega_B\) gives \(S_{AB}=S_A+S_B\).
+
+\section{The canonical ensemble}
+
+For a system in contact with a heat reservoir at temperature \(T\), a microstate with energy \(E_i\) has probability
+\begin{equation}
+p_i=\frac{\E^{-E_i/(k_{\mathrm B}T)}}{Z},\qquad Z=\sum_i\E^{-E_i/(k_{\mathrm B}T)}.
+\end{equation}
+The partition function \(Z\) generates equilibrium quantities: \(U=-\pd\ln Z/\pd\beta\), where \(\beta=1/(k_{\mathrm B}T)\), and Helmholtz free energy \(F=-k_{\mathrm B}T\ln Z\). The most probable macrostate is not necessarily the average microstate; fluctuations vanish relatively only for large systems under suitable conditions.
+
+For a two-level system with energies 0 and \(\epsilon\), \(Z=1+\E^{-\beta\epsilon}\). The excited-state probability is \(p_1=1/(\E^{\beta\epsilon}+1)\). At low temperature the ground state dominates; at high temperature the levels approach equal occupation.
+
+\section{Kinetic theory}
+
+For an ideal gas, pressure is momentum transfer from particles colliding with walls. The result
+\begin{equation}
+pV=\frac13Nm\langle v^2\rangle
+\end{equation}
+follows from isotropy and elastic collisions. Combining with \(pV=Nk_{\mathrm B}T\) gives \(\tfrac12m\langle v^2\rangle=\tfrac32k_{\mathrm B}T\). This is an average statement, not the speed of every molecule.
+
+\section{Exercises}
+\exerciseheading{7.1 Foundation} If two independent systems have \(\Omega_A=10^6\) and \(\Omega_B=10^3\), compare their combined entropy with the sum of their entropies.
+
+\exerciseheading{7.2 Core} Compute the canonical probabilities of the two-level system when \(\epsilon=k_{\mathrm B}T\).
+
+\exerciseheading{7.3 Extension} Write a Monte Carlo procedure that estimates the mean of a six-sided die and its standard error. Explain why independent samples matter.
+
+\chapter{Electricity, magnetism, and circuits}
+\index{electric field}
+\index{magnetic field}
+\index{Maxwell equations}
+
+\section{Charge and electric field}
+
+Electric charge is a conserved quantity. The electric field \(\vect E\) is defined as force per unit positive test charge in the limit that the test charge does not disturb the source. For a point charge \(q\), Coulomb's law is
+\begin{equation}
+\vect E(\vect r)=\frac{1}{4\pi\epsilon_0}\frac{q}{r^2}\hat{\vect r}.
+\end{equation}
+The potential \(V\) is work per unit charge, with \(\vect E=-\nabla V\). Electric potential energy is \(U=qV\). Superposition holds because the classical field equations are linear in their sources.
+
+\section{Gauss's law and capacitors}
+
+The electric flux through a closed surface is \(\oint\vect E\cdot\dd\vect A=Q_{\mathrm{enc}}/\epsilon_0\). Symmetry makes this useful for spherical, cylindrical, and planar charge distributions. A capacitor stores energy \(U=\tfrac12CV^2\), where \(C=Q/V\). For parallel plates, ignoring edge effects, \(C=\epsilon A/d\).
+
+\section{Circuits}
+
+Current is charge flow rate, \(I=\dd Q/\dd t\). Kirchhoff's current law expresses charge conservation at a node; Kirchhoff's loop law expresses energy conservation in the lumped-circuit approximation. A resistor obeys \(V=IR\) in the linear regime and dissipates power \(P=IV=I^2R=V^2/R\). In an RC circuit, charging a capacitor from a source \(V_0\) gives \(V_C(t)=V_0(1-\E^{-t/RC})\), with time constant \(RC\).
+
+\section{Magnetism and induction}
+
+Magnetic fields act on moving charges: \(\vect F=q\vect v\times\vect B\). A steady current produces a magnetic field; the Biot--Savart and Ampere laws are complementary tools. Faraday's law is
+\begin{equation}
+\oint\vect E\cdot\dd\vect l=-\frac{\dd\Phi_B}{\dd t},
+\end{equation}
+where the negative sign is Lenz's law. A changing electric field also produces magnetic field.
+
+\section{Maxwell's equations}
+
+In differential form, in SI units,
+\begin{align}
+\nabla\cdot\vect E&=\rho/\epsilon_0, & \nabla\cdot\vect B&=0,\\
+\nabla\times\vect E&=-\pd\vect B/\pd t, & \nabla\times\vect B&=\mu_0\vect J+\mu_0\epsilon_0\pd\vect E/\pd t.
+\end{align}
+Here \(\rho\) is charge density and \(\vect J\) is current density. The absence of magnetic monopole density is an empirical statement in the classical theory, not a logical impossibility. In vacuum, combining the curl equations with zero sources yields \(\pd_t^2\vect E=c^2\nabla^2\vect E\), where \(c\) is the SI-defined invariant speed. In traditional SI notation the same wave speed is written \(1/\sqrt{\mu_0\epsilon_0}\); after the SI revision, \(\mu_0\) and \(\epsilon_0\) are derived rather than both exact \cite{Maxwell1865,GriffithsEM}. Electromagnetic waves are therefore predicted to travel at the invariant speed \(c\).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{figures/thermal_and_wave.pdf}
+\caption{Two model outputs: a Maxwellian speed distribution and a travelling-wave snapshot. They illustrate how a field or distribution can be tested by its predicted shape.}
+\label{fig:thermal-wave}
+\end{figure}
+
+\section{Exercises}
+\exerciseheading{8.1 Foundation} A \(12\unit{V}\) source drives \(3.0\unit{A}\) through a resistor. Find \(R\) and the power.
+
+\exerciseheading{8.2 Core} Derive the RC charging equation from Kirchhoff's loop law, using \(I=\dd Q/\dd t\) and \(Q=CV_C\).
+
+\exerciseheading{8.3 Extension} Use Gauss's law to find the electric field outside a uniformly charged spherical shell and inside it. State where the symmetry argument is used.
+
+\chapter{Optics: geometrical and physical}
+\index{optics}
+\index{interference}
+
+\section{Geometrical optics}
+
+When the wavelength is small compared with obstacles and lenses, light rays approximate the underlying wave. Reflection obeys equal incident and reflected angles. Refraction follows Snell's law,
+\begin{equation}
+n_1\sin\theta_1=n_2\sin\theta_2,
+\end{equation}
+where refractive index \(n=c/v_{\mathrm{phase}}\) in a simple isotropic medium. A thin lens obeys \(1/f=1/d_o+1/d_i\), with sign conventions stated before use; magnification is \(m=-d_i/d_o\).
+
+\section{Interference and diffraction}
+
+The amplitude, not the intensity, superposes. For two coherent waves with phase difference \(\Delta\phi\), the intensity is proportional to \(1+\cos\Delta\phi\). In a double slit with separation \(d\), bright fringes approximately satisfy \(d\sin\theta=m\lambda\). A finite single-slit aperture multiplies this by a diffraction envelope, with minima near \(a\sin\theta=m\lambda\), \(m=\pm1,\pm2,\ldots\).
+
+Polarization shows that light is transverse. The intensity after an ideal polarizer at angle \(\theta\) to the incident linear polarization is \(I=I_0\cos^2\theta\) (Malus's law). This is a consequence of projecting an electric-field vector.
+
+\section{Limits of ray pictures}
+
+The ray model cannot predict diffraction, interference, polarization, or photon-counting statistics. Maxwell's theory describes light as an electromagnetic wave in the classical limit; quantum electrodynamics gives the more fundamental field description and reduces to classical optics when occupation numbers are large and detection is coarse-grained \cite{Maxwell1865,GriffithsEM}.
+
+\section{Exercises}
+\exerciseheading{9.1 Foundation} Light enters glass with \(n=1.50\) from air at \(30^\circ\). Find the refracted angle.
+
+\exerciseheading{9.2 Core} A double slit has \(d=0.20\unit{mm}\) and is illuminated by \(\lambda=600\unit{nm}\). Estimate the angular position of the first bright fringe.
+
+\exerciseheading{9.3 Extension} Explain why a finite aperture produces a diffraction limit even for a perfect lens. Relate the argument to Fourier transforms.
+
+\chapter{Special relativity}
+\index{special relativity}
+\index{Lorentz transformation}
+
+\section{Two principles}
+
+Special relativity rests on two postulates: the laws of physics take the same form in all inertial frames, and the speed of light in vacuum is the same for all inertial observers. The Galilean transformation cannot satisfy both. Lorentz transformations replace absolute time with a spacetime structure \cite{Einstein1905}.
+
+For relative speed \(v\) along \(x\), define \(\beta=v/c\) and \(\gamma=1/\sqrt{1-\beta^2}\). Then
+\begin{align}
+ct'&=\gamma(ct-\beta x),\\
+x'&=\gamma(x-\beta ct),\\
+y'&=y,\qquad z'=z.
+\end{align}
+The invariant interval is \(\Delta s^2=c^2\Delta t^2-\Delta x^2-\Delta y^2-\Delta z^2\). All inertial observers agree on its value.
+
+\section{Time, length, and simultaneity}
+
+A moving clock's proper time is the interval along its worldline. For two events at the same position in one frame, \(\Delta t=\gamma\Delta\tau\): a moving clock accumulates less coordinate time. A rod's proper length is measured in its rest frame; its length parallel to motion is \(L=L_0/\gamma\) when measured simultaneously in the observer's frame. Relativity of simultaneity is not a visual delay; it is built into the transformation of events.
+
+\section{Energy and momentum}
+
+The four-momentum is \(p^\mu=(E/c,\vect p)\). Its invariant norm gives
+\begin{equation}
+E^2=p^2c^2+m^2c^4.
+\end{equation}
+At rest, \(E_0=mc^2\). For \(v\ll c\), \(E=mc^2+\tfrac12mv^2+\cdots\), so Newtonian kinetic energy is the leading correction after the rest energy.
+
+\begin{worked}{muon survival as a time-dilation example}
+Suppose an unstable particle has rest-frame lifetime \(\tau_0=2.20\unit{\mu s}\) and travels at \(v=0.998c\). Then \(\gamma\approx15.8\) and its mean lab-frame lifetime is \(\gamma\tau_0\approx34.8\unit{\mu s}\). The mean travel distance is \(v\gamma\tau_0\approx10.4\unit{km}\), much larger than the no-dilation estimate \(0.66\unit{km}\). The prediction is probabilistic: individual particles decay at random times.
+\end{worked}
+
+\section{Exercises}
+\exerciseheading{10.1 Foundation} Compute \(\gamma\) for \(v=0.60c\), then find the time measured in the lab for a proper time of \(5.0\unit{s}\).
+
+\exerciseheading{10.2 Core} Show that the low-speed expansion of \(\gamma mc^2\) contains the Newtonian kinetic energy.
+
+\exerciseheading{10.3 Extension} Two spacecraft move at \(0.60c\) in opposite directions in Earth's frame. Use relativistic velocity addition to find the speed of one measured from the other.
+
+\chapter{Spacetime and an introduction to general relativity}
+\index{general relativity}
+\index{spacetime}
+
+\section{Gravity as geometry}
+
+General relativity extends the relativity principle to accelerated frames and gravity. The equivalence principle says that, locally, a freely falling observer cannot distinguish a uniform gravitational field from inertial motion in an appropriately accelerated frame. This is a local statement; tidal effects reveal spacetime curvature over finite regions.
+
+The metric \(g_{\mu\nu}\) defines the interval \(\dd s^2=g_{\mu\nu}\dd x^\mu\dd x^\nu\). Freely falling bodies follow geodesics, the straightest available worldlines, rather than experiencing a Newtonian force. Matter and energy determine curvature through Einstein's equation:
+\begin{equation}
+G_{\mu\nu}+\Lambda g_{\mu\nu}=\frac{8\pi G}{c^4}T_{\mu\nu}.
+\end{equation}
+The Einstein tensor \(G_{\mu\nu}\) describes curvature, \(\Lambda\) is the cosmological constant, and \(T_{\mu\nu}\) contains energy density, momentum density, stresses, and pressure. This is a tensor equation: the equality must hold in every coordinate system \cite{Einstein1916,Carroll}.
+
+\section{Weak fields and tests}
+
+In weak, slowly varying fields, the theory reduces to Newtonian gravity plus corrections. Predicted effects include gravitational redshift, perihelion precession, light deflection, frame dragging, and gravitational waves. The Schwarzschild radius \(r_s=2GM/c^2\) is a scale associated with a non-rotating, uncharged black-hole solution. It is not a material surface and does not by itself mean that every object of that radius is a black hole; the global spacetime and collapse history matter.
+
+Gravitational waves are ripples in the metric's radiative degrees of freedom. Their direct detection by laser interferometry confirms the propagation and polarization structure predicted by the theory in the observed regime. General relativity is an exceptionally successful classical theory, but it is not yet a complete quantum theory of gravity.
+
+\section{Cosmological spacetime}
+
+On large scales, a homogeneous and isotropic universe is described by the Friedmann--Lema\^itre--Robertson--Walker metric. Its scale factor \(a(t)\) obeys a Friedmann equation of the schematic form
+\begin{equation}
+H^2=\left(\frac{\dot a}{a}\right)^2=\frac{8\pi G}{3}\rho-\frac{kc^2}{a^2}+\frac{\Lambda c^2}{3},
+\end{equation}
+where \(\rho\) is energy density in mass-equivalent units, \(k\) encodes spatial curvature convention, and \(H\) is the expansion rate. The precise interpretation of \(\rho\), pressure, and units must be kept consistent; cosmology is especially vulnerable to hidden convention changes.
+
+\section{Exercises}
+\exerciseheading{11.1 Foundation} Find the Schwarzschild radius of a one-solar-mass object using \(M_\odot\approx1.99\times10^{30}\unit{kg}\). Give the scale in kilometres.
+
+\exerciseheading{11.2 Core} Explain why an astronaut in free fall feels weightless while an observer standing on the ground does not, even though both are in Earth's gravitational field.
+
+\exerciseheading{11.3 Extension} Identify which terms in the Friedmann equation change if the universe contains radiation rather than nonrelativistic matter. Use the scaling with \(a\) and explain the physical reason.
+
+\chapter{Quantum mechanics and quantum measurement}
+\index{quantum mechanics}
+\index{uncertainty principle}
+\index{quantum measurement}
+
+\section{From classical waves to quantum states}
+
+Quantum mechanics assigns a state vector \(|\psi\rangle\) to a system. The state is not a classical probability distribution over pre-existing values of every observable. It supplies amplitudes whose squared magnitudes give probabilities. An observable is represented by a Hermitian operator \(\hat A\), with real eigenvalues and orthogonal eigenvectors in the ideal discrete case.
+
+The time-dependent Schr\"odinger equation is \cite{Schrodinger1926,GriffithsQM}
+\begin{equation}
+\I\hbar\frac{\pd}{\pd t}|\psi(t)\rangle=\hat H|\psi(t)\rangle,
+\end{equation}
+where \(\hbar=h/(2\pi)\) and \(\hat H\) is the Hamiltonian. For a nonrelativistic particle in one dimension, \(\hat H=-\hbar^2\pd_x^2/(2m)+V(x)\). This equation is linear and preserves total probability when \(\hat H\) is Hermitian.
+
+\section{Position, momentum, and uncertainty}
+
+Position and momentum operators satisfy \([\hat x,\hat p]=\I\hbar\), where \([A,B]=AB-BA\) is the commutator. For any state,
+\begin{equation}
+\sigma_A\sigma_B\geq\frac12\left|\langle[\hat A,\hat B]\rangle\right|.
+\end{equation}
+Therefore \(\sigma_x\sigma_p\geq\hbar/2\). This is a property of quantum states and noncommuting observables, not merely a statement that instruments disturb a classical object.
+
+\section{Measurement and interpretation}
+
+The Born rule says that a projective measurement of \(\hat A\) yields eigenvalue \(a\) with probability \(|\langle a|\psi\rangle|^2\). After an ideal selective measurement, the state is updated to the corresponding eigenstate in the textbook projection rule. Generalized measurements use positive operator-valued measures and include noisy or indirect detection.
+
+The formalism makes robust empirical predictions. Interpretations differ about what the state represents and how to understand measurement update, branching, hidden variables, or collapse. These interpretive claims should not be presented as settled experimental facts. Bell inequalities and related experiments rule out broad classes of local hidden-variable models under stated assumptions, but they do not select one philosophical interpretation by themselves \cite{Bell1964}.
+
+\section{Simple systems}
+
+For the infinite square well of width \(L\), boundary conditions \(\psi(0)=\psi(L)=0\) yield
+\begin{equation}
+\psi_n(x)=\sqrt{\frac{2}{L}}\sin\left(\frac{n\pi x}{L}\right),\qquad E_n=\frac{n^2\pi^2\hbar^2}{2mL^2},
+\end{equation}
+with \(n=1,2,\ldots\). Quantization here follows from boundary conditions, not from an added rule that energy must be discrete everywhere.
+
+\section{Exercises}
+\exerciseheading{12.1 Foundation} Normalize \(\psi(x)=A\sin(\pi x/L)\) on \(0<x<L\).
+
+\exerciseheading{12.2 Core} For an electron in a \(1.0\unit{nm}\) square well, estimate the ground-state energy in joules and electronvolts.
+
+\exerciseheading{12.3 Extension} Explain the difference between a superposition of energy eigenstates and a statistical mixture. Give one experimental consequence in principle.
+
+\chapter{Atoms, molecules, nuclei, particles, and condensed matter}
+\index{atomic physics}
+\index{nuclear physics}
+\index{particle physics}
+\index{condensed matter}
+
+\section{Atoms and molecules}
+
+Atomic spectra are discrete because bound quantum states have discrete energies. A photon exchanged in a transition has \(E=hf\). Hydrogen's nonrelativistic levels are approximately \(E_n=-13.6\unit{eV}/n^2\), with reduced-mass and relativistic corrections required for precision. Selection rules arise from matrix elements of the interaction, not arbitrary prohibitions.
+
+Molecules add nuclear motion, rotation, vibration, and electronic structure. Rotational energies scale roughly as \(J(J+1)\), while vibrational energies are approximately equally spaced for a harmonic bond and become anharmonic at larger amplitude. Chemical structure is a quantum-mechanical consequence of electrons and nuclei obeying different mass scales and electromagnetic interactions; the Born--Oppenheimer approximation separates their motion when its assumptions are adequate.
+
+\section{Nuclei}
+
+Nuclear masses are lower than the sum of free nucleon masses because binding energy contributes \(E=mc^2\). The semi-empirical mass formula captures volume, surface, Coulomb, asymmetry, and pairing contributions, but it is a model rather than a fundamental derivation. Radioactive decay follows probabilistic laws: \(N(t)=N_0\exp(-\lambda t)\), with half-life \(t_{1/2}=\ln2/\lambda\). Conservation of energy, momentum, angular momentum, electric charge, and relevant quantum numbers constrains reactions.
+
+\section{The Standard Model}
+
+The Standard Model is a quantum field theory with gauge symmetry \(SU(3)_\mathrm C\times SU(2)_\mathrm L\times U(1)_\mathrm Y\). It describes quarks, leptons, gauge bosons, and the Higgs field, with the strong, weak, and electromagnetic interactions in its tested domain. It does not include a quantum theory of gravity and leaves questions about dark matter, neutrino masses in their simplest formulation, matter-antimatter asymmetry, and parameter values unexplained \cite{PDG}.
+
+Particles are excitations of fields. Bosons and fermions differ by their spin-statistics behavior: integer-spin fields have symmetric multiparticle states, while half-integer-spin fields have antisymmetric states. This distinction explains why electrons fill orbitals differently from photons occupying a mode.
+
+\section{Condensed matter}
+
+In solids, many-body interactions produce collective excitations and emergent phases. A periodic potential leads to Bloch states and energy bands. Conductors have partially filled bands or overlapping bands; insulators and semiconductors have gaps, with conductivity controlled by carriers, temperature, doping, and scattering. Phonons are quantized lattice vibrations. Superconductivity, magnetism, topological phases, and strongly correlated materials show that simple independent-particle pictures can fail.
+
+\section{Exercises}
+\exerciseheading{13.1 Foundation} Use \(E=hf\) to find the frequency of a \(500\unit{nm}\) photon.
+
+\exerciseheading{13.2 Core} A radioactive isotope has half-life \(8.0\unit{days}\). What fraction remains after \(24\unit{days}\)?
+
+\exerciseheading{13.3 Extension} Explain why a band gap alone does not determine the electrical conductivity of a material. Name at least three additional variables.
+
+\chapter{Astrophysics, cosmology, and open questions}
+\index{astrophysics}
+\index{cosmology}
+
+\section{Stars}
+
+A star is a self-gravitating, radiating plasma. Hydrostatic equilibrium balances pressure gradients against gravity, while energy transport may occur by radiation, convection, or conduction. The luminosity, composition, mass, opacity, and energy-generation mechanism determine its evolution. Main-sequence stars are supported primarily by hydrogen fusion in their cores, but the detailed path depends strongly on mass.
+
+The inverse-square law for radiation gives \(F=L/(4\pi d^2)\) for isotropic luminosity \(L\). Observed brightness is not intrinsic luminosity unless distance and absorption are accounted for. Spectral lines reveal composition and motion through Doppler shifts; they are model-dependent inferences, not direct photographs of stellar interiors.
+
+\section{Galaxies and the expanding universe}
+
+The observed relation between recession velocity and distance at modest redshift is approximately \(v\simeq H_0d\), within a specified cosmological model and distance definition. The cosmic microwave background is relic radiation from an early hot, dense state and is observed as a nearly blackbody spectrum with anisotropies. Large-scale structure, lensing, rotation curves, and expansion data motivate dark-matter and dark-energy components in the standard cosmological model. Their physical nature remains unsettled.
+
+\section{Black holes and compact objects}
+
+White dwarfs are supported by electron degeneracy pressure; neutron stars by nuclear interactions and neutron degeneracy, with the equation of state uncertain at high density. A black hole is a spacetime region from which future-directed causal paths cannot reach distant observers, bounded by an event horizon in the idealized stationary case. The language of "surface" is therefore misleading for a classical black hole.
+
+\section{Open questions}
+
+Important active problems include the quantum description of gravity, the identity of dark matter, the origin of cosmic acceleration, the matter-antimatter asymmetry, the hierarchy of scales, the emergence of classicality, the physics of turbulence and high-temperature superconductivity, and the origin of initial cosmic conditions. A proposal becomes physics only through quantitative consequences that can be confronted with evidence. The category "open" does not mean that all hypotheses are equally plausible or equally testable.
+
+\section{Exercises}
+\exerciseheading{14.1 Foundation} If a star's luminosity is fixed, how does received flux change when distance doubles?
+
+\exerciseheading{14.2 Core} Explain why a redshift measurement alone does not uniquely determine distance without a cosmological or standard-candle model.
+
+\exerciseheading{14.3 Extension} Design an observational test that could distinguish two dark-energy models. Specify the observable, nuisance parameters, and a falsifiable prediction.
+
+\chapter{Experiments, computation, and scientific inference}
+\index{experiment}
+\index{simulation}
+\index{scientific inference}
+
+\section{From question to data}
+
+A scientific question should identify a target quantity, a population or system, an intervention or observation, and an uncertainty model. A measurement plan defines the apparatus, calibration, sampling, data exclusion rules, and analysis before looking at the result where practical. Random error affects repeated values; systematic error shifts the measurement in a correlated way. Repetition reduces random uncertainty but does not automatically remove bias \cite{TaylorError}.
+
+\section{Fitting and likelihood}
+
+Suppose independent measurements \(y_i\) have Gaussian errors with known standard deviations \(\sigma_i\), and a model predicts \(f(x_i;\theta)\). The likelihood is proportional to
+\begin{equation}
+\mathcal L(\theta)\propto\prod_i\exp\left[-\frac{(y_i-f(x_i;\theta))^2}{2\sigma_i^2}\right].
+\end{equation}
+Maximizing it is equivalent to minimizing \(\chi^2=\sum_i[(y_i-f_i)/\sigma_i]^2\). This equivalence depends on the Gaussian, independent, correctly specified error model. A fit can be precise but wrong if the model or uncertainties are wrong.
+
+Bayes' theorem is \(p(\theta\mid D)\propto p(D\mid\theta)p(\theta)\): posterior equals likelihood times prior, up to a normalizing evidence. Frequentist confidence intervals and Bayesian credible intervals answer different questions; neither is a universal replacement for scientific judgment.
+
+\section{Numerical integration and simulation}
+
+An analytic solution is not always available. Forward Euler updates \(x_{n+1}=x_n+v_n\Delta t\) and \(v_{n+1}=v_n+a(x_n,v_n,t_n)\Delta t\). Its local truncation error is \(\order{\Delta t^2}\), and accumulated global error is typically \(\order{\Delta t}\). Symplectic methods often preserve qualitative energy behavior better for long Hamiltonian trajectories. Every simulation should record step size, random seed, parameters, and validation tests.
+
+The accompanying scripts generate the figures in this book and run independent checks. A minimal oscillator integration is:
+\begin{lstlisting}
+import numpy as np
+
+dt, t_end = 0.002, 20.0
+t = np.arange(0.0, t_end + dt, dt)
+x = np.empty_like(t); v = np.empty_like(t)
+x[0], v[0] = 1.0, 0.0
+for n in range(len(t) - 1):
+    a = -x[n]                 # m = k = 1
+    v[n + 1] = v[n] + a*dt
+    x[n + 1] = x[n] + v[n]*dt
+E = 0.5*(x*x + v*v)
+print(E[0], E[-1])             # inspect numerical drift
+\end{lstlisting}
+
+\section{What makes an inference credible?}
+
+Credibility is cumulative: operational definitions, valid instruments, transparent preprocessing, adequate power or precision, comparison with alternatives, preregistered or clearly labelled exploratory analyses, independent replication, and a mechanistic account all help. A p-value is not the probability that a hypothesis is true. A simulation is not data. A statistically significant residual can indicate a model failure, an unmodelled selection process, or simply an enormous sample; effect size and uncertainty remain essential.
+
+\section{Exercises}
+\exerciseheading{15.1 Foundation} Explain why doubling the number of independent measurements usually reduces the standard error by a factor of about \(\sqrt2\), not two.
+
+\exerciseheading{15.2 Core} Fit a straight line to simulated data with heteroskedastic errors. Compare an unweighted and weighted fit, and inspect residuals.
+
+\exerciseheading{15.3 Extension} Modify the codebase's orbital simulation to add a small non-inverse-square perturbation. Test whether the resulting precession is distinguishable from numerical error by reducing the step size.
+
+\backmatter
+
+\chapter*{Glossary}
+\addcontentsline{toc}{chapter}{Glossary}
+\begin{longtable}{p{0.25\textwidth}p{0.68\textwidth}}
+\toprule
+\textbf{Term} & \textbf{Meaning}\\
+\midrule
+Acceleration & Rate of change of velocity with respect to time.\\
+Action & In classical mechanics, the time integral of the Lagrangian; in quantum theory, a phase scale.\\
+Amplitude & Maximum magnitude of an oscillatory displacement or wave quantity.\\
+Angular momentum & Rotational analogue of momentum; for a point particle \(\vect L=\vect r\times\vect p\).\\
+Born rule & Quantum rule assigning probabilities from squared amplitudes.\\
+Canonical ensemble & Equilibrium ensemble at fixed temperature, volume, and particle number.\\
+Conservative force & Force whose work is path-independent and can be derived from a potential.\\
+Continuum & Approximation treating matter as fields rather than discrete constituents.\\
+Covariance & Measure of joint variation of two random quantities.\\
+Dimension & Exponent structure in base quantities such as mass, length, and time.\\
+Eigenstate & Vector that an operator maps to a scalar multiple of itself.\\
+Entropy & State function measuring thermodynamic irreversibility or, microscopically, logarithmic multiplicity.\\
+Equation of state & Relation among state variables for a specified material or model.\\
+Field & Quantity assigned to each point in space and time.\\
+Flux & Surface integral of a field component normal to a surface.\\
+Frame & Coordinate system plus a prescription for clocks and rulers.\\
+Geodesic & Locally straightest path in a curved geometry.\\
+Hamiltonian & Function or operator representing total energy in a formulation of dynamics.\\
+Inertial frame & Frame in which a force-free body moves uniformly in a straight line.\\
+Isotope & Nucleus with the same proton number but a different neutron number.\\
+Lagrangian & Difference between kinetic and potential energy in elementary mechanics.\\
+Likelihood & Probability of observed data as a function of model parameters.\\
+Lorentz factor & \(\gamma=(1-v^2/c^2)^{-1/2}\).\\
+Macroscopic state & Coarse description using bulk observables.\\
+Metric & Tensor specifying spacetime intervals or distances.\\
+Momentum & Translational quantity \(\vect p=m\vect v\) classically; conserved in isolated systems.\\
+Partition function & Weighted sum over states that generates equilibrium thermodynamics.\\
+Potential & Scalar whose gradient gives a conservative force or electric field.\\
+Proper time & Time measured by a clock travelling along a worldline.\\
+Quantum state & Mathematical object encoding probabilities and phases for a quantum system.\\
+Radiation & Energy transported by electromagnetic waves or particles.\\
+Scalar & Quantity with magnitude but no directional transformation.\\
+State function & Quantity depending only on the current thermodynamic state.\\
+Tensor & Multilinear geometric object whose components transform systematically between coordinates.\\
+Uncertainty & Quantitative expression of incomplete knowledge about a measured value.\\
+Vector & Quantity with magnitude and directional transformation properties.\\
+Wavefunction & A representation of a quantum state in a chosen basis.\\
+\bottomrule
+\end{longtable}
+
+\chapter*{Appendix A: Mathematics}
+\addcontentsline{toc}{chapter}{Appendix A: Mathematics}
+\section*{Algebra and trigonometry}
+The quadratic formula for \(ax^2+bx+c=0\), \(a\ne0\), is \(x=(-b\pm\sqrt{b^2-4ac})/(2a)\). In a right triangle, \(\sin\theta=\text{opposite}/\text{hypotenuse}\), \(\cos\theta=\text{adjacent}/\text{hypotenuse}\), and \(\tan\theta=\sin\theta/\cos\theta\). Radians make \(\dd(\sin x)/\dd x=\cos x\) exact.
+
+\section*{Calculus and vector calculus}
+\begin{align*}
+\frac{\dd}{\dd x}x^n&=nx^{n-1}, & \frac{\dd}{\dd x}\E^{ax}&=a\E^{ax}, & \int\E^{ax}\dd x&=\frac{1}{a}\E^{ax}.\\
+\nabla f&=\left(\pd_xf,\pd_yf,\pd_zf\right), & \nabla\cdot\vect A&=\pd_xA_x+\pd_yA_y+\pd_zA_z,\\
+\nabla\times\vect A&=\begin{vmatrix}\hat{\vect i}&\hat{\vect j}&\hat{\vect k}\\\pd_x&\pd_y&\pd_z\\A_x&A_y&A_z\end{vmatrix}.
+\end{align*}
+The divergence theorem converts a volume integral of divergence into a closed-surface flux; Stokes' theorem converts a surface integral of curl into a boundary line integral.
+
+\section*{Linear algebra and tensors}
+An inner product \(\vect u\cdot\vect v\) defines length and angle. A basis expresses a vector as components. Repeated-index notation sums over an index when it appears twice: \(a_ib_i=\sum_i a_ib_i\). A rank-two tensor has components \(T_{ij}\); its components change under coordinates, while the geometric object does not. In relativity, indices range over spacetime coordinates and the metric raises or lowers them: \(v_\mu=g_{\mu\nu}v^\nu\).
+
+\chapter*{Appendix B: SI units and selected constants}
+\addcontentsline{toc}{chapter}{Appendix B: SI units and selected constants}
+\begin{longtable}{p{0.31\textwidth}p{0.22\textwidth}p{0.36\textwidth}}
+\toprule
+\textbf{Quantity} & \textbf{Symbol/value} & \textbf{Status or unit}\\
+\midrule
+Speed of light in vacuum & \(c=299792458\) & exact \(\unit{m/s}\)\\
+Planck constant & \(h=6.62607015\times10^{-34}\) & exact \(\unit{J\,s}\)\\
+Elementary charge & \(e=1.602176634\times10^{-19}\) & exact \(\unit{C}\)\\
+Boltzmann constant & \(k_{\mathrm B}=1.380649\times10^{-23}\) & exact \(\unit{J/K}\)\\
+Avogadro constant & \(N_{\mathrm A}=6.02214076\times10^{23}\) & exact \(\unit{mol^{-1}}\)\\
+Standard gravity & \(g_n=9.80665\) & conventional \(\unit{m/s^2}\)\\
+Newtonian gravitational constant & \(G=6.67430(15)\times10^{-11}\) & \(\unit{m^3kg^{-1}s^{-2}}\)\\
+Electron mass & \(m_e\simeq9.1093837\times10^{-31}\) & \(\unit{kg}\), CODATA 2022\\
+Proton mass & \(m_p\simeq1.6726219\times10^{-27}\) & \(\unit{kg}\), CODATA 2022\\
+Astronomical unit & \(\mathrm{au}=149597870700\) & exact \(\unit{m}\), IAU convention \cite{IAU2015}\\
+\bottomrule
+\end{longtable}
+Exact SI-defining constants are not measurements with uncertainty. Measured constants, such as \(G\), must retain their uncertainty and should not be treated as exact in a numerical calculation.
+
+\chapter*{Appendix C: Experimental and computational checklist}
+\addcontentsline{toc}{chapter}{Appendix C: Experimental and computational checklist}
+\begin{enumerate}
+\item State the question and the target quantity.
+\item Define the system, frame, units, and sign conventions.
+\item List assumptions and identify the expected scale of neglected effects.
+\item Calibrate instruments and record environmental conditions.
+\item Specify sampling, randomization, exclusions, and transformations.
+\item Save raw data separately from processed data and record code versions.
+\item Propagate uncertainty and check correlations.
+\item Test limiting cases, units, conservation laws, and sensitivity to step size.
+\item Compare at least one meaningful alternative model.
+\item Report what the data support, what they do not support, and what would change your conclusion.
+\end{enumerate}
+
+\chapter*{Appendix D: Dimensional and numerical checks}
+\addcontentsline{toc}{chapter}{Appendix D: Dimensional and numerical checks}
+The accompanying \texttt{physics\_checks.py} file verifies the numerical results used in selected worked examples: projectile range, gravitational potential energy, the RC time constant, relativistic time dilation, photon energy, radioactive decay, and the Schwarzschild radius. It also represents dimensions as exponent triples \((M,L,T)\) and checks equations such as \(F=ma\), \(K=mv^2/2\), and \(E=hf\). These tests are intentionally small and transparent; they are checks of the printed examples, not a substitute for experimental validation.
+
+\chapter*{Appendix E: Selected exercise solutions}
+\addcontentsline{toc}{chapter}{Appendix E: Selected exercise solutions}
+\begin{description}
+\item[1.1] The period is \(12.40/5=2.480\unit{s}\). If the single timing result has uncertainty \(0.05\unit{s}\), division by the exact count gives \(0.010\unit{s}\): \(T=(2.480\pm0.010)\unit{s}\). This assumes the stated uncertainty refers to the whole five-cycle interval.
+\item[1.2] \([mv^2]=[M][L]^2[T]^{-2}\), the dimension of energy; \([mv]=[M][L][T]^{-1}\), momentum. Dimensions cannot determine dimensionless factors.
+\item[1.3] Measure several periods for several lengths, fit \(T^2=(4\pi^2/g)L\), and obtain \(g\) from the slope. Assumptions include small angle, negligible amplitude dependence, a point-like bob, and a taut massless string. Repeat trials and propagate timing and length uncertainty.
+\item[2.1] \(v=6t-4+C\); with \(v(0)=2\), \(v=6t-2\). The derivative is \(6t-4\).
+\item[2.2] Separate variables: \(\dd x/x=-k\dd t\); integrate to \(x=x_0\E^{-kt}\). The characteristic time is \(1/k\).
+\item[2.3] The characteristic equation is \(\lambda^2-1=0\). Eigenvectors are proportional to \((1,1)\) for \(+1\) and \((1,-1)\) for \(-1\).
+\item[3.1] \(\Delta\vect v=(-4\hat{\vect i}+4\hat{\vect j})\unit{m/s}\), so \(\vect a_{\mathrm{avg}}=(-2\hat{\vect i}+2\hat{\vect j})\unit{m/s^2}\).
+\item[3.2] \(a=F/m=3.0\unit{m/s^2}\); after 3 seconds, \(v=9.0\unit{m/s}\).
+\item[3.3] Solve \(m\dot v=mg-bv\): \(v=(mg/b)(1-\E^{-bt/m})\) from rest, with terminal speed \(mg/b\) and time scale \(m/b\).
+\item[4.1] \(\Delta U=mgh=0.20(9.81)(3.0)=5.89\unit{J}\).
+\item[4.2] \(\tfrac12mv^2-GMm/R=0\) gives \(v=\sqrt{2GM/R}\).
+\item[4.3] A disk has \(I=MR^2/2\); a ring has \(I=MR^2\). With rolling energy, the disk has less rotational inertia and reaches the bottom faster.
+\item[5.1] \(\omega_0=\sqrt{80/0.50}=12.65\unit{rad/s}\), \(T=2\pi/\omega_0=0.497\unit{s}\).
+\item[5.2] Two derivatives give \(\pd_t^2y=-\omega^2y\) and \(\pd_x^2y=-k^2y\); equality requires \(\omega^2=v^2k^2\).
+\item[5.3] For steady incompressible flow \(A_1u_1=A_2u_2\), so smaller area means larger speed. Compressibility, leaks, turbulence, or unsteady flow invalidate the simple result.
+\item[6.1] \(Q=mc\Delta T=2(900)(15)=27000\unit{J}\).
+\item[6.2] Equipartition gives \(U=3Nk_{\mathrm B}T/2=3nRT/2\); hence \(C_V=3R/2\). At constant pressure, the gas also does \(p\dd V=nR\dd T\), giving \(C_P=C_V+R=5R/2\).
+\item[6.3] The refrigerator consumes work, so \(Q_h=Q_c+W\). The total entropy change of cold compartment plus room plus working device is nonnegative.
+\item[7.1] \(S_{AB}=k_{\mathrm B}\ln(10^9)=k_{\mathrm B}(\ln10^6+\ln10^3)=S_A+S_B\).
+\item[7.2] With \(\beta\epsilon=1\), \(p_0=1/(1+\E^{-1})\simeq0.731\) and \(p_1=1/(\E+1)\simeq0.269\).
+\item[7.3] Draw independent integers 1--6, accumulate the mean, and estimate standard error as sample standard deviation divided by \(\sqrt n\). Dependence changes the effective sample size.
+\item[8.1] \(R=V/I=4.0\,\Omega\); \(P=VI=36\unit{W}\).
+\item[8.2] \(V_0=IR+Q/C=R\dot Q+Q/C\). The solution with \(Q(0)=0\) is \(Q=CV_0(1-\E^{-t/(RC)})\), hence the stated voltage.
+\item[8.3] A Gaussian sphere gives \(E(4\pi r^2)=Q_{\mathrm{enc}}/\epsilon_0\). Outside, \(E=Q/(4\pi\epsilon_0r^2)\); inside, \(Q_{\mathrm{enc}}=0\), so \(E=0\).
+\item[9.1] \(\sin\theta_2=\sin30^\circ/1.50=1/3\), so \(\theta_2\simeq19.5^\circ\).
+\item[9.2] \(\theta\simeq\lambda/d=3.0\times10^{-3}\unit{rad}\), or about \(0.172^\circ\).
+\item[9.3] A finite aperture truncates the wavefront. The far-field amplitude is the Fourier transform of the aperture, so a finite aperture has a nonzero angular width in spatial frequency.
+\item[10.1] \(\gamma=1.25\); \(\Delta t=\gamma\Delta\tau=6.25\unit{s}\).
+\item[10.2] Expand \(\gamma=(1-\beta^2)^{-1/2}\simeq1+\beta^2/2+3\beta^4/8+\cdots\); subtracting \(mc^2\) leaves \(mv^2/2+\cdots\).
+\item[10.3] \(u=(0.60c+0.60c)/(1+0.36)=0.882c\), not \(1.20c\).
+\item[11.1] \(r_s=2GM/c^2\simeq2.95\unit{km}\).
+\item[11.2] Free fall follows a geodesic and locally removes the support force. The ground prevents geodesic motion and supplies an upward normal force.
+\item[11.3] Radiation has \(\rho_r\propto a^{-4}\): three powers from volume dilution and one from redshift of photon energy. Nonrelativistic matter scales as \(a^{-3}\).
+\item[12.1] Normalization requires \(1=|A|^2\int_0^L\sin^2(\pi x/L)\dd x=|A|^2L/2\), so \(|A|=\sqrt{2/L}\).
+\item[12.2] \(E_1=\pi^2\hbar^2/(2mL^2)\simeq6.02\times10^{-20}\unit{J}\simeq0.376\unit{eV}\).
+\item[12.3] A coherent superposition has phase relations and can produce interference; a mixture is a classical ensemble described by a density matrix without the corresponding off-diagonal coherence.
+\item[13.1] \(f=c/\lambda=5.996\times10^{14}\unit{Hz}\).
+\item[13.2] Three half-lives leave \((1/2)^3=1/8=12.5\%\).
+\item[13.3] Carrier density, mobility, scattering time, temperature, doping, disorder, and contacts can all matter.
+\item[14.1] Flux falls by a factor of four.
+\item[14.2] Redshift gives a relation to expansion history, but converting it to distance requires a cosmological model and parameters; standard candles add a luminosity calibration.
+\item[14.3] Compare a predicted distance-redshift relation or growth rate while fitting calibration, selection, and lensing nuisance parameters. The test is falsifiable if the models predict non-overlapping behavior in a high-precision range.
+\item[15.1] For independent observations with finite variance, the variance of the mean is \(\sigma^2/n\), so its standard error is \(\sigma/\sqrt n\).
+\item[15.2] Weighting by \(1/\sigma_i^2\) is efficient under the assumed Gaussian model; residual plots reveal nonlinearity, outliers, or variance mis-specification.
+\item[15.3] Repeat the perturbed orbit at decreasing \(\Delta t\). A physical precession converges; numerical precession changes with step size. Compare the converged effect with parameter uncertainty.
+\end{description}
+
+\chapter*{Bibliography}
+\addcontentsline{toc}{chapter}{Bibliography}
+\begin{thebibliography}{99}\raggedright
+\bibitem{BIPM2026} Bureau International des Poids et Mesures. \emph{The International System of Units (SI), 9th edition, revised 2026}. BIPM, 2026. \url{https://www.bipm.org/en/si-brochure-9}.
+\bibitem{CODATA2025} P. J. Mohr, E. Tiesinga, D. B. Newell, and B. N. Taylor. ``CODATA recommended values of the fundamental physical constants: 2022.'' \emph{Reviews of Modern Physics} 97, 025002 (2025). \url{https://doi.org/10.1103/RevModPhys.97.025002}.
+\bibitem{NISTConstants} E. Tiesinga, P. J. Mohr, D. B. Newell, and B. N. Taylor. \emph{The 2022 CODATA Recommended Values of the Fundamental Physical Constants}. NIST Reference on Constants, Units, and Uncertainty, 2024. \url{https://physics.nist.gov/constants}.
+\bibitem{IAU2015} International Astronomical Union. ``IAU 2015 Resolution B3 on recommended nominal conversion constants for selected solar and planetary properties.'' 2015. \url{https://www.iau.org/common/Uploaded%20files/IAUGA2015-Resolution-B3-recommended-nominal-conversion.pdf}.
+\bibitem{PDG} Particle Data Group. \emph{Review of Particle Physics}. Lawrence Berkeley National Laboratory, current online edition. \url{https://pdg.lbl.gov/}.
+\bibitem{Newton1687} I. Newton. \emph{Philosophi\ae Naturalis Principia Mathematica}. 1687.
+\bibitem{Maxwell1865} J. C. Maxwell. ``A dynamical theory of the electromagnetic field.'' \emph{Philosophical Transactions of the Royal Society of London} 155, 459--512 (1865).
+\bibitem{Planck1901} M. Planck. ``Ueber das Gesetz der Energieverteilung im Normalspectrum.'' \emph{Annalen der Physik} 309, 553--563 (1901).
+\bibitem{Einstein1905} A. Einstein. ``Zur Elektrodynamik bewegter K\"orper.'' \emph{Annalen der Physik} 322, 891--921 (1905).
+\bibitem{Einstein1916} A. Einstein. ``Die Grundlage der allgemeinen Relativit\"atstheorie.'' \emph{Annalen der Physik} 354, 769--822 (1916).
+\bibitem{Schrodinger1926} E. Schr\"odinger. ``Quantisierung als Eigenwertproblem.'' \emph{Annalen der Physik} 384, 361--376 (1926).
+\bibitem{Bell1964} J. S. Bell. ``On the Einstein Podolsky Rosen paradox.'' \emph{Physics} 1, 195--200 (1964).
+\bibitem{Taylor2015} J. R. Taylor. \emph{Classical Mechanics}. University Science Books, 2005.
+\bibitem{TaylorError} J. R. Taylor. \emph{An Introduction to Error Analysis}, 2nd ed. University Science Books, 1997.
+\bibitem{GriffithsEM} D. J. Griffiths. \emph{Introduction to Electrodynamics}, 4th ed. Cambridge University Press, 2013.
+\bibitem{GriffithsQM} D. J. Griffiths and D. F. Schroeter. \emph{Introduction to Quantum Mechanics}, 3rd ed. Cambridge University Press, 2018.
+\bibitem{Schroeder} D. V. Schroeder. \emph{An Introduction to Thermal Physics}. Addison-Wesley, 2000.
+\bibitem{Carroll} S. M. Carroll. \emph{Spacetime and Geometry}, 2nd ed. Cambridge University Press, 2019.
+\bibitem{Hartle} J. B. Hartle. \emph{Gravity: An Introduction to Einstein's General Relativity}. Addison-Wesley, 2003.
+\bibitem{Feynman} R. P. Feynman, R. B. Leighton, and M. Sands. \emph{The Feynman Lectures on Physics}. Addison-Wesley, 1964--1966. \url{https://www.feynmanlectures.caltech.edu/}.
+\bibitem{Irodov} I. E. Irodov. \emph{Basic Laws of Electromagnetism}. Mir Publishers, 1986.
+\bibitem{Press} W. H. Press et al. \emph{Numerical Recipes}, 3rd ed. Cambridge University Press, 2007.
+\end{thebibliography}
+
+\printindex
+
+\end{document}
